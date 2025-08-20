@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Star } from "lucide-react";
+import { Star, Eye } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { products } from "@/data/products";
@@ -12,6 +13,7 @@ const popularProducts = products.filter((product) => product.popular);
 
 export default function Produk() {
   const [activeTab, setActiveTab] = useState("semua");
+  const navigate = useNavigate();
 
   const getFilteredProducts = () => {
     switch (activeTab) {
@@ -102,19 +104,29 @@ export default function Produk() {
                       <p className="text-xl font-bold text-primary mb-4">
                         {product.price}
                       </p>
-                      <Button className="w-full mt-auto" asChild>
-                        <a
-                          href={`https://wa.me/+6281234567890?text=Halo%2C%20saya%20ingin%20memesan%20${encodeURIComponent(
-                            product.name,
-                          )}%20(${product.code})%20dengan%20harga%20${encodeURIComponent(
-                            product.price,
-                          )}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                      <div className="space-y-2 mt-auto">
+                        <Button
+                          variant="outline"
+                          className="w-full"
+                          onClick={() => navigate(`/produk/${product.id}`)}
                         >
-                          Pesan via WhatsApp
-                        </a>
-                      </Button>
+                          <Eye className="h-4 w-4 mr-2" />
+                          Lihat Detail
+                        </Button>
+                        <Button className="w-full" asChild>
+                          <a
+                            href={`https://wa.me/+6281234567890?text=Halo%2C%20saya%20ingin%20memesan%20${encodeURIComponent(
+                              product.name,
+                            )}%20(${product.code})%20dengan%20harga%20${encodeURIComponent(
+                              product.price,
+                            )}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Pesan via WhatsApp
+                          </a>
+                        </Button>
+                      </div>
                     </CardContent>
                   </Card>
                 ))}
@@ -170,15 +182,25 @@ export default function Produk() {
                   <p className="text-xl font-bold text-primary mb-4">
                     {product.price}
                   </p>
-                  <Button className="w-full mt-auto" asChild>
-                    <a
-                      href={`https://wa.me/+6281234567890?text=Halo%2C%20saya%20ingin%20memesan%20${encodeURIComponent(product.name)}%20(${product.code})%20dengan%20harga%20${encodeURIComponent(product.price)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                  <div className="space-y-2 mt-auto">
+                    <Button
+                      variant="outline"
+                      className="w-full"
+                      onClick={() => navigate(`/produk/${product.id}`)}
                     >
-                      Pesan via WhatsApp
-                    </a>
-                  </Button>
+                      <Eye className="h-4 w-4 mr-2" />
+                      Lihat Detail
+                    </Button>
+                    <Button className="w-full" asChild>
+                      <a
+                        href={`https://wa.me/+6281234567890?text=Halo%2C%20saya%20ingin%20memesan%20${encodeURIComponent(product.name)}%20(${product.code})%20dengan%20harga%20${encodeURIComponent(product.price)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Pesan via WhatsApp
+                      </a>
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
             ))}

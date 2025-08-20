@@ -8,6 +8,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import Produk from "./pages/Produk";
+import DetailProduk from "./pages/DetailProduk";
 import CaraPemesanan from "./pages/CaraPemesanan";
 import TentangKami from "./pages/TentangKami";
 import Kontak from "./pages/Kontak";
@@ -24,6 +25,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/produk" element={<Produk />} />
+          <Route path="/produk/:id" element={<DetailProduk />} />
           <Route path="/cara-pemesanan" element={<CaraPemesanan />} />
           <Route path="/tentang-kami" element={<TentangKami />} />
           <Route path="/kontak" element={<Kontak />} />
